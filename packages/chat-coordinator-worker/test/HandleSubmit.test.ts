@@ -27,7 +27,7 @@ afterEach(() => {
 })
 
 test.skip('handle submit stores the openai response headers', async () => {
-  const events: any[] = []
+  const events: unknown[] = []
   const appendEvent = jest.fn(async (_event: unknown) => undefined)
   appendEvent.mockImplementation(async (event: unknown) => {
     events.push(event)
@@ -52,7 +52,7 @@ test.skip('handle submit stores the openai response headers', async () => {
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   await handleSubmit({
     attachments: [],
@@ -200,7 +200,7 @@ test.skip('handle submit stores the openai response headers', async () => {
 })
 
 test.skip('handle submit should append a missing key message instead of calling openai when the api key is empty', async () => {
-  const events: any[] = []
+  const events: unknown[] = []
   const appendEvent = jest.fn(async (_event: unknown) => undefined)
   appendEvent.mockImplementation(async (event: unknown) => {
     events.push(event)
@@ -298,7 +298,7 @@ test.skip('handle submit should append a missing key message instead of calling 
 })
 
 test.skip('handle submit should persist attachments and send attachment-aware request input', async () => {
-  const events: any[] = []
+  const events: unknown[] = []
   const appendEvent = jest.fn(async (_event: unknown) => undefined)
   appendEvent.mockImplementation(async (event: unknown) => {
     events.push(event)
@@ -323,7 +323,7 @@ test.skip('handle submit should persist attachments and send attachment-aware re
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   await handleSubmit({
     attachments: [imageAttachment, textFileAttachment],
@@ -506,7 +506,7 @@ test.skip('handle submit should persist attachments and send attachment-aware re
 })
 
 test.skip('handle submit should resolve after handled openai http errors', async () => {
-  const events: any[] = []
+  const events: unknown[] = []
   const appendEvent = jest.fn(async (_event: unknown) => undefined)
   appendEvent.mockImplementation(async (event: unknown) => {
     events.push(event)
@@ -533,7 +533,7 @@ test.skip('handle submit should resolve after handled openai http errors', async
     }),
     ok: false,
     status: 401,
-  } as any)
+  } as unknown as Response)
 
   await expect(
     handleSubmit({
@@ -673,7 +673,7 @@ test.skip('handle submit should resolve after handled openai http errors', async
 })
 
 test.skip('handle submit should use backend requests when own backend is enabled', async () => {
-  const events: any[] = []
+  const events: unknown[] = []
   const appendEvent = jest.fn(async (_event: unknown) => undefined)
   appendEvent.mockImplementation(async (event: unknown) => {
     events.push(event)
@@ -695,7 +695,7 @@ test.skip('handle submit should use backend requests when own backend is enabled
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   await expect(
     handleSubmit({

@@ -23,8 +23,7 @@ export const aiLoopIteration = async (loopOptions: AiLoopIterationOptions): Prom
   } = loopOptions
   const requestId = getRequestId()
   const timestamp = getTimeStamp()
-  const storedState = await getStoredAiLoopState(sessionId, text, fallbackToolCalls, fallbackToolCallResults)
-  const { messages, toolCallResults, toolCalls } = storedState
+  const { messages, toolCallResults, toolCalls } = await getStoredAiLoopState(sessionId, text, fallbackToolCalls, fallbackToolCallResults)
 
   if (toolCallResults.length === 0 && toolCalls.length > 0) {
     return aiLoopIterationToolCall({

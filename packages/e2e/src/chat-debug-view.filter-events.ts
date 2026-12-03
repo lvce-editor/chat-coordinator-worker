@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-coordinator-worker.filter-events'
+export const name = 'chat-debug-view.filter-events'
 
+// The chat debug view and its event injection command require the full editor fixture.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator }) => {

@@ -84,7 +84,7 @@ export const handleSubmit = async (options: SubmitOptions): Promise<void> => {
     type: ChatEventType.Message,
   })
 
-  if (!isTestModel(modelId) && !useOwnBackend && !openAiKey.trim()) {
+  if (!useOwnBackend && !isTestModel(modelId) && !openAiKey.trim()) {
     await appendChatEvent({
       id: requestId,
       message: {

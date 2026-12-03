@@ -79,7 +79,7 @@ test('aiLoopIteration resumes stored tool results as function_call_output reques
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await aiLoopIteration({
     headers: {},

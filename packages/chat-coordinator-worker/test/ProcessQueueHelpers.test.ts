@@ -14,7 +14,7 @@ import { resetProcessQueue } from '../src/parts/ResetProcessQueue/ResetProcessQu
 import { settleRejectedWaiters } from '../src/parts/SettleRejectedWaiters/SettleRejectedWaiters.ts'
 import { settleResolvedWaiters } from '../src/parts/SettleResolvedWaiters/SettleResolvedWaiters.ts'
 
-const createOptions = (sessionId: string, turnId: string): AiLoopOptions => {
+const createOptions = (turnId: string): AiLoopOptions => {
   return {
     headers: {
       Authorization: 'Bearer test-key',
@@ -23,7 +23,7 @@ const createOptions = (sessionId: string, turnId: string): AiLoopOptions => {
     maxToolCalls: 100,
     modelId: 'gpt-4.1-mini',
     providerId: 'openai',
-    sessionId,
+    sessionId: 'session-1',
     systemPrompt: 'You are a helpful assistant.',
     text: 'Hello world',
     tools: [],
@@ -54,7 +54,7 @@ const createWaiter = (targetVersion: number) => {
 
 const createPendingSessionWork = (): PendingSessionWork => {
   return {
-    options: createOptions('session-1', 'turn-1'),
+    options: createOptions('turn-1'),
     pendingVersion: 2,
     processedVersion: 0,
     queued: false,
@@ -115,7 +115,7 @@ test('getError normalizes non-Error values', () => {
 })
 
 test('addPendingSessionWork creates new pending session work', () => {
-  const options = createOptions('session-1', 'turn-1')
+  const options = createOptions('turn-1')
 
   addPendingSessionWork(options)
 
@@ -130,8 +130,8 @@ test('addPendingSessionWork creates new pending session work', () => {
 })
 
 test('addPendingSessionWork updates existing pending session work', () => {
-  const firstOptions = createOptions('session-1', 'turn-1')
-  const secondOptions = createOptions('session-1', 'turn-2')
+  const firstOptions = createOptions('turn-1')
+  const secondOptions = createOptions('turn-2')
 
   addPendingSessionWork(firstOptions)
   addPendingSessionWork(secondOptions)
@@ -155,7 +155,7 @@ test('addPendingSessionWork updates existing pending session work', () => {
 })
 
 test('resetProcessQueue clears the shared queue state', async () => {
-  addPendingSessionWork(createOptions('session-1', 'turn-1'))
+  addPendingSessionWork(createOptions('turn-1'))
   setPendingWorkPromise((async () => {})())
 
   resetProcessQueue()

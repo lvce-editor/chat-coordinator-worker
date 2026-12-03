@@ -5,7 +5,7 @@ import * as MockOpenApiStream from '../MockOpenApiStream/MockOpenApiStream.ts'
 
 export interface ParsedNetworkResponse {
   readonly headers: Headers
-  readonly json: () => Promise<any>
+  readonly json: () => Promise<unknown>
   readonly ok: boolean
   readonly size: number
   readonly status: number

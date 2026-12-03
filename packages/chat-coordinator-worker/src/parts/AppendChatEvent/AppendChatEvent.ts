@@ -69,7 +69,7 @@ const getMessageToolCalls = (message: MessagePayload): readonly StoredToolCall[]
     }))
 }
 
-export const appendChatEvent = async (event: any): Promise<void> => {
+export const appendChatEvent = async (event: unknown): Promise<void> => {
   if (isRawMessageEvent(event)) {
     const content = getMessageContent(event.message)
     const text = getMessageText(event.message)
@@ -99,5 +99,5 @@ export const appendChatEvent = async (event: any): Promise<void> => {
     })
     return
   }
-  await ChatStorageWorker.appendEvent(event)
+  await ChatStorageWorker.invoke('ChatStorage.appendEvent', event)
 }

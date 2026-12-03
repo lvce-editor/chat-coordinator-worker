@@ -11,7 +11,7 @@ export interface AiRequestOptions {
   readonly systemPrompt: string
   readonly text: string | readonly string[] | readonly AiRequestInput[]
   readonly toolCallResults: readonly ToolCallResult[]
-  readonly toolCalls: readonly ToolCall<any>[]
+  readonly toolCalls: readonly ToolCall<unknown>[]
   readonly tools: readonly ChatTool[]
   readonly url: string
 }

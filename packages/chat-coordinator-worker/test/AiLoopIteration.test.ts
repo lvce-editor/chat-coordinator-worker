@@ -37,7 +37,7 @@ test('ai loop iteration stores exposed response headers with the response body',
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await aiLoopIteration({
     headers: {},
@@ -231,7 +231,7 @@ test('ai loop iteration replays stored chat messages when continuing a session',
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   await aiLoopIteration({
     headers: {},
@@ -335,7 +335,7 @@ test('ai loop iteration queries stored chat-view events first and sends all conv
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   await aiLoopIteration({
     headers: {},
@@ -768,7 +768,7 @@ test.skip('ai loop iteration resumes from stored tool call results and makes the
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await aiLoopIteration({
     headers: {},
@@ -954,7 +954,7 @@ test.skip('ai loop iteration replays stored assistant messages with assistant ro
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   await aiLoopIteration({
     headers: {},
@@ -1100,7 +1100,7 @@ test.skip('ai loop iteration stores status code for non-2xx ai responses', async
     }),
     ok: false,
     status: 429,
-  } as any)
+  } as unknown as Response)
 
   const result = await aiLoopIteration({
     headers: {},
