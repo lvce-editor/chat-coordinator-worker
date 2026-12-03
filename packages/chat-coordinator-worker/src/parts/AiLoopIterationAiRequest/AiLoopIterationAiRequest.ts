@@ -214,7 +214,7 @@ export const aiLoopIterationAiRequest = async (options: AiLoopIterationAiRequest
 
   const { newToolCalls, text } = extractAiResponse(result.data)
 
-  if (!text && newToolCalls.length === 0 && providerId === 'backend') {
+  if (!text && providerId === 'backend' && newToolCalls.length === 0) {
     const error = new Error(
       getBackendErrorMessage({
         details: 'invalid-response',

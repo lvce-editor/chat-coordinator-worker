@@ -34,7 +34,7 @@ test.skip('ai loop returns success and appends the ai response event', async () 
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await aiLoop({
     headers: {
@@ -259,7 +259,7 @@ test.skip('ai loop returns reschedule when ai response contains tool calls', asy
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await aiLoop({
     headers: {},

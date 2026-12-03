@@ -2,14 +2,14 @@ import type { ToolCall } from '../ToolCall/ToolCall.ts'
 import type { ToolCallResult } from '../ToolCallResult/ToolCallResult.ts'
 
 interface AiLoopIterationSuccessResult {
-  readonly data: any
+  readonly data: unknown
   readonly toolCallResults: readonly ToolCallResult[]
   readonly toolCalls: readonly ToolCall<unknown>[]
   readonly type: 'success'
 }
 
 interface AiLoopIterationErrorResult {
-  readonly error: Error
+  readonly error: unknown
   readonly type: 'error'
 }
 

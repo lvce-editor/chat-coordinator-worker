@@ -56,7 +56,7 @@ test.skip('process queue returns immediately when no newer version is pending', 
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   addPendingSessionWork({
     headers: {
@@ -110,7 +110,7 @@ test.skip('process queue resolves when ai loop returns an error', async () => {
     }),
     ok: false,
     status: 429,
-  } as any)
+  } as unknown as Response)
 
   addPendingSessionWork({
     headers: {
@@ -242,12 +242,12 @@ test.skip('process queue resolves only after the requested session version has b
     .spyOn(crypto, 'randomUUID')
     .mockReturnValueOnce('00000000-0000-4000-8000-000000000001')
     .mockReturnValueOnce('00000000-0000-4000-8000-000000000002')
-  const firstResponse = createDeferred<any>()
-  const secondResponse = createDeferred<any>()
+  const firstResponse = createDeferred<Pick<Response, 'headers' | 'json' | 'ok' | 'status'>>()
+  const secondResponse = createDeferred<Pick<Response, 'headers' | 'json' | 'ok' | 'status'>>()
   const fetchSpy = jest
     .spyOn(globalThis, 'fetch')
-    .mockImplementationOnce(async () => firstResponse.promise as any)
-    .mockImplementationOnce(async () => secondResponse.promise as any)
+    .mockImplementationOnce(async () => firstResponse.promise as Promise<Response>)
+    .mockImplementationOnce(async () => secondResponse.promise as Promise<Response>)
 
   addPendingSessionWork({
     headers: {
@@ -295,7 +295,7 @@ test.skip('process queue resolves only after the requested session version has b
     }),
     ok: true,
     status: 200,
-  } as any)
+  })
 
   await expect(firstPromise).resolves.toBeUndefined()
 
@@ -311,7 +311,7 @@ test.skip('process queue resolves only after the requested session version has b
     }),
     ok: true,
     status: 200,
-  } as any)
+  })
 
   await expect(secondPromise).resolves.toBeUndefined()
   expect(fetchSpy).toHaveBeenCalledTimes(2)
@@ -491,7 +491,7 @@ test.skip('process queue resolves only after the requested session version has b
 })
 
 test.skip('process queue requeues the same session after tool calls and resolves after the resumed ai request', async () => {
-  const events: any[] = [
+  const events: unknown[] = [
     {
       sessionId: 'session-1',
       timestamp: '2026-04-19T00:00:00.000Z',
@@ -512,10 +512,10 @@ test.skip('process queue requeues the same session after tool calls and resolves
       },
     },
   ]
-  const appendEvent = jest.fn(async (event: any) => {
+  const appendEvent = jest.fn(async (event: unknown) => {
     events.push(event)
   })
-  const appendDebugEvent = jest.fn(async (event: any) => {
+  const appendDebugEvent = jest.fn(async (event: unknown) => {
     events.push(event)
   })
   const rpc = ChatStorageWorker.registerMockRpc({
@@ -541,7 +541,7 @@ test.skip('process queue requeues the same session after tool calls and resolves
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   addPendingSessionWork({
     headers: {
@@ -674,7 +674,7 @@ test.skip('process queue requeues the same session after tool calls and resolves
 })
 
 test('process queue sends stored history plus queued fallback turns on overlapping submits', async () => {
-  const events: any[] = [
+  const events: unknown[] = [
     {
       message: {
         role: 'user',
@@ -685,7 +685,7 @@ test('process queue sends stored history plus queued fallback turns on overlappi
       type: 'chat-message-added',
     },
   ]
-  const appendEvent = jest.fn(async (event: any) => {
+  const appendEvent = jest.fn(async (event: unknown) => {
     events.push(event)
   })
   const getEvents = jest.fn(async () => {
@@ -702,12 +702,12 @@ test('process queue sends stored history plus queued fallback turns on overlappi
     .spyOn(crypto, 'randomUUID')
     .mockReturnValueOnce('00000000-0000-4000-8000-000000000021')
     .mockReturnValueOnce('00000000-0000-4000-8000-000000000022')
-  const firstResponse = createDeferred<any>()
-  const secondResponse = createDeferred<any>()
+  const firstResponse = createDeferred<Pick<Response, 'headers' | 'json' | 'ok' | 'status'>>()
+  const secondResponse = createDeferred<Pick<Response, 'headers' | 'json' | 'ok' | 'status'>>()
   const fetchSpy = jest
     .spyOn(globalThis, 'fetch')
-    .mockImplementationOnce(async () => firstResponse.promise as any)
-    .mockImplementationOnce(async () => secondResponse.promise as any)
+    .mockImplementationOnce(async () => firstResponse.promise as Promise<Response>)
+    .mockImplementationOnce(async () => secondResponse.promise as Promise<Response>)
 
   addPendingSessionWork({
     headers: {
@@ -775,7 +775,7 @@ test('process queue sends stored history plus queued fallback turns on overlappi
     }),
     ok: true,
     status: 200,
-  } as any)
+  })
 
   await expect(firstPromise).resolves.toBeUndefined()
 
@@ -791,7 +791,7 @@ test('process queue sends stored history plus queued fallback turns on overlappi
     }),
     ok: true,
     status: 200,
-  } as any)
+  })
 
   await expect(secondPromise).resolves.toBeUndefined()
 

@@ -114,7 +114,8 @@ test('make ai request uses registered mock response text', async () => {
     throw new Error('expected success result')
   }
   expect(result.data).not.toHaveProperty('output_text')
-  expect(result.data.completed_at).toBeGreaterThanOrEqual(result.data.created_at)
+  const response = result.data as { readonly completed_at: number; readonly created_at: number }
+  expect(response.completed_at).toBeGreaterThanOrEqual(response.created_at)
   expect(fetchSpy).not.toHaveBeenCalled()
 })
 
@@ -132,7 +133,7 @@ test('make ai request forwards the system prompt and returns response data', asy
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeAiRequest({
     headers: {
@@ -213,7 +214,7 @@ test('make ai request extracts assistant text from output items', async () => {
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeAiRequest({
     headers: {},
@@ -273,7 +274,7 @@ test('make ai request computes response size when content-length header is missi
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeAiRequest({
     headers: {},
@@ -324,7 +325,7 @@ test('make ai request extracts tool calls from response output items', async () 
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeAiRequest({
     headers: {},
@@ -384,7 +385,7 @@ test('make ai request refreshes backend auth token through auth worker', async (
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeAiRequest({
     headers: {
@@ -440,7 +441,7 @@ test('make ai request returns error result for non-2xx responses', async () => {
     }),
     ok: false,
     status: 429,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeAiRequest({
     headers: {

@@ -107,7 +107,8 @@ test('make network request returns registered mock response without calling fetc
     throw new Error('expected success result')
   }
   expect(result.data).not.toHaveProperty('output_text')
-  expect(result.data.completed_at).toBeGreaterThanOrEqual(result.data.created_at)
+  const response = result.data as { readonly completed_at: number; readonly created_at: number }
+  expect(response.completed_at).toBeGreaterThanOrEqual(response.created_at)
   expect(fetchSpy).not.toHaveBeenCalled()
 })
 
@@ -164,7 +165,7 @@ test('make network request returns response headers', async () => {
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeNetworkRequest({
     body: { input: [] },
@@ -206,7 +207,7 @@ test('make network request omits body and headers when not provided', async () =
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeNetworkRequest({
     method: 'GET',
@@ -240,7 +241,7 @@ test('make network request computes response size when content-length header is 
     }),
     ok: true,
     status: 200,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeNetworkRequest({
     method: 'GET',
@@ -273,7 +274,7 @@ test('make network request returns error result for non-2xx responses', async ()
     }),
     ok: false,
     status: 429,
-  } as any)
+  } as unknown as Response)
 
   const result = await makeNetworkRequest({
     body: { input: [] },

@@ -1,4 +1,4 @@
-/* eslint-disable no-restricted-syntax, unicorn/no-break-in-nested-loop, unicorn/prefer-includes-over-repeated-comparisons */
+/* eslint-disable no-restricted-syntax, unicorn/prefer-includes-over-repeated-comparisons */
 // cspell:ignore logprobs
 
 interface MockOpenAiResponseContentItem {
@@ -429,11 +429,10 @@ const parseSseMockResponse = (body: unknown, text: string): ParsedMockOpenAiResp
       }
       continue
     }
-    if (eventType === 'response.completed') {
-      const response = Reflect.get(parsed, 'response')
-      if (response && typeof response === 'object') {
-        completedResponse = response as Record<string, unknown>
-      }
+    if (eventType !== 'response.completed') continue
+    const response = Reflect.get(parsed, 'response')
+    if (response && typeof response === 'object') {
+      completedResponse = response as Record<string, unknown>
     }
   }
   if (completedResponse) {

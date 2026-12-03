@@ -1,12 +1,12 @@
 interface ToolCallSuccessResult {
   readonly callId: string
   readonly type: 'success'
-  readonly value: any
+  readonly value: unknown
 }
 
 interface ToolCallErrorResult {
   readonly callId: string
-  readonly error: any
+  readonly error: unknown
   readonly type: 'error'
 }
 

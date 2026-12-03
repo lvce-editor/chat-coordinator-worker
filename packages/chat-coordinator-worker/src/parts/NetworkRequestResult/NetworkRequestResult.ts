@@ -1,5 +1,5 @@
 interface NetworkRequestSuccessResult {
-  data: any
+  data: unknown
   headers: Readonly<Record<string, string>>
   size: number
   statusCode: number
@@ -7,7 +7,7 @@ interface NetworkRequestSuccessResult {
 }
 
 interface NetworkRequestErrorResult {
-  error: any
+  error: unknown
   headers: Readonly<Record<string, string>>
   size: number
   statusCode: number

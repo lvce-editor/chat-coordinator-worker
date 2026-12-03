@@ -1,5 +1,5 @@
 type AiRequestSuccessResult = {
-  readonly data: any
+  readonly data: unknown
   readonly headers: Readonly<Record<string, string>>
   readonly size: number
   readonly statusCode: number
@@ -7,7 +7,7 @@ type AiRequestSuccessResult = {
 }
 
 type AiRequestErrorResult = {
-  readonly error: any
+  readonly error: unknown
   readonly size: number
   readonly statusCode: number
   readonly type: 'error'

@@ -334,12 +334,11 @@ export const getStoredAiLoopState = async (
       toolCallResults = []
       continue
     }
-    if (isToolCallsFinishedEvent(event)) {
-      const { toolCallResults: eventToolCallResults } = event
-      messages.push(...getToolCallOutputInputs(eventToolCallResults))
-      toolCalls = []
-      toolCallResults = []
-    }
+    if (!isToolCallsFinishedEvent(event)) continue
+    const { toolCallResults: eventToolCallResults } = event
+    messages.push(...getToolCallOutputInputs(eventToolCallResults))
+    toolCalls = []
+    toolCallResults = []
   }
 
   if (typeof fallbackText === 'string') {

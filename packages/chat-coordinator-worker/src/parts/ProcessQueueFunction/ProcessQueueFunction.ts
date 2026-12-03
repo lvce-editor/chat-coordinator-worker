@@ -3,10 +3,7 @@ import { runQueue } from '../RunQueue/RunQueue.ts'
 
 export const processQueue = async (sessionId: string): Promise<void> => {
   const pendingSessionWork = pendingSessionWorkBySessionId.get(sessionId)
-  if (!pendingSessionWork) {
-    return
-  }
-  if (pendingSessionWork.pendingVersion <= pendingSessionWork.processedVersion) {
+  if (!pendingSessionWork || pendingSessionWork.pendingVersion <= pendingSessionWork.processedVersion) {
     return
   }
   const targetVersion = pendingSessionWork.pendingVersion

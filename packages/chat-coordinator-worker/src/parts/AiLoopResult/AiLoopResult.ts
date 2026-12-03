@@ -7,7 +7,7 @@ interface AiLoopRescheduleResult {
 }
 
 interface AiLoopErrorResult {
-  readonly error: Error
+  readonly error: unknown
   readonly type: 'error'
 }
 
