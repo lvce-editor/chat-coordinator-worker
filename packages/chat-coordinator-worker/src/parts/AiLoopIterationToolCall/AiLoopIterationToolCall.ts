@@ -122,7 +122,7 @@ const appendStoredToolCallResults = async (
   if (storedToolCalls.length === 0) {
     return
   }
-  await ChatStorageWorker.invoke('ChatStorage.appendEvent', {
+  await ChatStorageWorker.appendEvent({
     inProgress: false,
     messageId: storedMessageEvent?.message?.id || requestId,
     sessionId,

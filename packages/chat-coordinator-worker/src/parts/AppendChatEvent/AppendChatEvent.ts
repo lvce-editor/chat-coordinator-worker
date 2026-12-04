@@ -70,11 +70,12 @@ const getMessageToolCalls = (message: MessagePayload): readonly StoredToolCall[]
 }
 
 export const appendChatEvent = async (event: unknown): Promise<void> => {
+  type StorageEvent = Parameters<typeof ChatStorageWorker.appendEvent>[0]
   if (isRawMessageEvent(event)) {
     const content = getMessageContent(event.message)
     const text = getMessageText(event.message)
     const toolCalls = getMessageToolCalls(event.message)
-    await ChatStorageWorker.invoke('ChatStorage.appendEvent', {
+    const storedEvent = {
       message: {
         ...(event.message.attachments &&
           event.message.attachments.length > 0 && {
@@ -96,8 +97,11 @@ export const appendChatEvent = async (event: unknown): Promise<void> => {
       sessionId: event.sessionId,
       timestamp: event.timestamp,
       type: 'chat-message-added',
-    })
+    } as const
+    // Keep content-only messages in the existing storage format.
+    await ChatStorageWorker.appendEvent(storedEvent as StorageEvent)
     return
   }
-  await ChatStorageWorker.invoke('ChatStorage.appendEvent', event)
+  // Sources also forward diagnostic events outside the registry's event union.
+  await ChatStorageWorker.appendEvent(event as StorageEvent)
 }
