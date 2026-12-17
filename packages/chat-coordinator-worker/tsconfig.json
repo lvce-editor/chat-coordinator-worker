@@ -1,11 +1,13 @@
 {
   "compilerOptions": {
+    "libReplacement": false,
+    "noFallthroughCasesInSwitch": true,
     "lib": ["esnext", "webworker", "webworker.iterable"],
     "checkJs": true,
     "target": "esnext",
     "types": ["node"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "noEmit": true,
     "allowSyntheticDefaultImports": true,
     "isolatedModules": true,

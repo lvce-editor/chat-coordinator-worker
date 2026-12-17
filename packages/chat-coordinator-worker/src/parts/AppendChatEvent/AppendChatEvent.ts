@@ -34,7 +34,7 @@ const isRawMessageEvent = (event: unknown): event is RawMessageEvent => {
   if (!event || typeof event !== 'object') {
     return false
   }
-  const value = event as RawMessageEvent
+  const value = event as Partial<Record<keyof RawMessageEvent, unknown>>
   return (
     value.type === ChatEventType.Message && typeof value.id === 'string' && typeof value.sessionId === 'string' && typeof value.timestamp === 'string'
   )
