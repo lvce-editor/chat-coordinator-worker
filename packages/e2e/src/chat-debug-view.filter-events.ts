@@ -5,9 +5,9 @@ export const name = 'chat-debug-view.filter-events'
 // The chat debug view and its event injection command require the full editor fixture.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Locator }) => {
+export const test: Test = async ({ Command, expect, Locator, Main }) => {
   // arrange
-  await Command.execute('Main.openUri', 'chat-coordinator://e2e-session-filter')
+  await Main.openUri('chat-coordinator://e2e-session-filter')
   const chatCoordinator = Locator('.chatCoordinator')
   await expect(chatCoordinator).toBeVisible()
 

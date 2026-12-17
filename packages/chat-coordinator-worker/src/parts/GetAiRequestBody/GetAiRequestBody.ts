@@ -85,7 +85,7 @@ const serializeToolCallOutput = (value: unknown): string => {
     return JSON.stringify(value)
   }
   if (typeof value === 'bigint') {
-    return value.toString()
+    return String(value)
   }
   if (value === undefined) {
     return 'null'
