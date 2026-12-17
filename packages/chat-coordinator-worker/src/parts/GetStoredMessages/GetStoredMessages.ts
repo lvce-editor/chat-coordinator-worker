@@ -307,6 +307,7 @@ export const getStoredAiLoopState = async (
     if (isStoredMessageEvent(event)) {
       const storedMessages = getStoredMessage(event)
       messages.push(...storedMessages)
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- stored events are only validated by type, so message can be missing or null at runtime
       if ('message' in event && event.message && typeof event.message === 'object') {
         const pendingToolCalls = getPendingToolCalls(event.message)
         if (pendingToolCalls.length > 0) {
