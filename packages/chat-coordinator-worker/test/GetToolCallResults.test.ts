@@ -11,7 +11,7 @@ afterEach(() => {
 test('getToolCallResults should return an empty array for an empty tool call list', async () => {
   const result = await getToolCallResults([])
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getToolCallResults should not mutate the provided tool calls', async () => {
@@ -25,7 +25,7 @@ test('getToolCallResults should not mutate the provided tool calls', async () =>
 
   const result = await getToolCallResults(toolCalls)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       callId: 'tool_1',
       type: 'success',
@@ -34,8 +34,8 @@ test('getToolCallResults should not mutate the provided tool calls', async () =>
       },
     },
   ])
-  expect(toolCalls).toEqual([{ args: {}, id: 'tool_1', name: 'getWorkspaceUri' }])
-  expect(rpc.invocations).toEqual([['ChatTool.execute', 'getWorkspaceUri', '{}', { assetDir: '', platform: 1 }]])
+  expect(toolCalls).toStrictEqual([{ args: {}, id: 'tool_1', name: 'getWorkspaceUri' }])
+  expect(rpc.invocations).toStrictEqual([['ChatTool.execute', 'getWorkspaceUri', '{}', { assetDir: '', platform: 1 }]])
 })
 
 test('getToolCallResults returns one result per tool call', async () => {
@@ -62,7 +62,7 @@ test('getToolCallResults returns one result per tool call', async () => {
     { args: { content: '', path: '/tmp/file.txt' }, id: 'tool_2', name: 'write_file' },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       callId: 'tool_1',
       type: 'success',
@@ -79,7 +79,7 @@ test('getToolCallResults returns one result per tool call', async () => {
       },
     },
   ])
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatTool.execute', 'getWorkspaceUri', '{}', { assetDir: '', platform: 1 }],
     ['ChatTool.execute', 'write_file', '{"content":"","path":"/tmp/file.txt"}', { assetDir: '', platform: 1 }],
   ])
@@ -119,7 +119,7 @@ test('getToolCallResults executes read_file calls and keeps each result matched 
     },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       callId: 'call_1',
       type: 'success',
@@ -135,7 +135,7 @@ test('getToolCallResults executes read_file calls and keeps each result matched 
       },
     },
   ])
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatTool.execute', 'read_file', '{"uri":"file:///workspace/one.txt"}', { assetDir: '', platform: 1 }],
     ['ChatTool.execute', 'read_file', '{"uri":"file:///workspace/two.txt"}', { assetDir: '', platform: 1 }],
   ])
@@ -163,14 +163,14 @@ test('getToolCallResults returns error results when chat-tool-worker reports a f
     },
   ])
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       callId: 'call_1',
       error: 'spawn /bin/missing ENOENT',
       type: 'error',
     },
   ])
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'ChatTool.execute',
       'run_in_terminal',
@@ -194,7 +194,7 @@ test('getToolCallResults invokes start and finish hooks for each tool call', asy
     onToolCallStarted,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       callId: 'tool_1',
       type: 'success',
@@ -222,5 +222,5 @@ test('getToolCallResults invokes start and finish hooks for each tool call', asy
       },
     },
   )
-  expect(rpc.invocations).toEqual([['ChatTool.execute', 'getWorkspaceUri', '{}', { assetDir: '', platform: 1 }]])
+  expect(rpc.invocations).toStrictEqual([['ChatTool.execute', 'getWorkspaceUri', '{}', { assetDir: '', platform: 1 }]])
 })

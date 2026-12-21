@@ -17,7 +17,7 @@ test('AiLoopIterationOptions type is importable', () => {
     url: 'https://api.openai.com/v1/responses',
   }
 
-  expect(options).toEqual({
+  expect(options).toStrictEqual({
     headers: {},
     maxToolCalls: 100,
     modelId: 'gpt-5-mini',

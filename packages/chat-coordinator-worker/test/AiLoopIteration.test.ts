@@ -67,7 +67,7 @@ test('ai loop iteration stores exposed response headers with the response body',
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_1',
       output_text: 'Hello from assistant',
@@ -83,7 +83,7 @@ test('ai loop iteration stores exposed response headers with the response body',
     headers: {},
     method: 'POST',
   })
-  expect(appendEventMockRpc.invocations).toEqual([
+  expect(appendEventMockRpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -253,7 +253,7 @@ test('ai loop iteration replays stored chat messages when continuing a session',
     headers: {},
     method: 'POST',
   })
-  expect(appendEventMockRpc.invocations[0]).toEqual(['ChatStorage.getMessages', 'session-1'])
+  expect(appendEventMockRpc.invocations[0]).toStrictEqual(['ChatStorage.getMessages', 'session-1'])
 
   randomUUIDSpy.mockRestore()
   dateSpy.mockRestore()
@@ -357,7 +357,7 @@ test('ai loop iteration queries stored chat-view events first and sends all conv
     headers: {},
     method: 'POST',
   })
-  expect(appendEventMockRpc.invocations[0]).toEqual(['ChatStorage.getMessages', 'session-1'])
+  expect(appendEventMockRpc.invocations[0]).toStrictEqual(['ChatStorage.getMessages', 'session-1'])
 
   randomUUIDSpy.mockRestore()
   dateSpy.mockRestore()
@@ -412,7 +412,7 @@ test.skip('ai loop iteration executes pending tool calls and stores a resumable 
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: undefined,
     toolCallResults: [
       {
@@ -426,7 +426,7 @@ test.skip('ai loop iteration executes pending tool calls and stores a resumable 
     type: 'success',
   })
   expect(fetchSpy).not.toHaveBeenCalled()
-  expect(appendEventMockRpc.invocations).toEqual([
+  expect(appendEventMockRpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -512,7 +512,7 @@ test('ai loop iteration stores tool call results in chat-view storage', async ()
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: undefined,
     toolCallResults: [
       {
@@ -526,7 +526,7 @@ test('ai loop iteration stores tool call results in chat-view storage', async ()
     toolCalls: [],
     type: 'success',
   })
-  expect(appendEventMockRpc.invocations).toEqual([
+  expect(appendEventMockRpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -585,7 +585,7 @@ test('ai loop iteration stores tool call results in chat-view storage', async ()
       },
     ],
   ])
-  expect(toolMockRpc.invocations).toEqual([['ChatTool.execute', 'getWorkspaceUri', '{}', { assetDir: '', platform: 1 }]])
+  expect(toolMockRpc.invocations).toStrictEqual([['ChatTool.execute', 'getWorkspaceUri', '{}', { assetDir: '', platform: 1 }]])
 })
 
 test('ai loop iteration stores not-found tool call results with a 404 status code', async () => {
@@ -649,7 +649,7 @@ test('ai loop iteration stores not-found tool call results with a 404 status cod
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: undefined,
     toolCallResults: [
       {
@@ -661,7 +661,7 @@ test('ai loop iteration stores not-found tool call results with a 404 status cod
     toolCalls: [],
     type: 'success',
   })
-  expect(appendEventMockRpc.invocations).toEqual([
+  expect(appendEventMockRpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -720,7 +720,7 @@ test('ai loop iteration stores not-found tool call results with a 404 status cod
       },
     ],
   ])
-  expect(toolMockRpc.invocations).toEqual([
+  expect(toolMockRpc.invocations).toStrictEqual([
     ['ChatTool.execute', 'read_file', '{"uri":"memfs:///workspace/not-found.txt"}', { assetDir: '', platform: 1 }],
   ])
 })
@@ -785,7 +785,7 @@ test.skip('ai loop iteration resumes from stored tool call results and makes the
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_2',
       output_text: 'Follow-up answer',
@@ -796,7 +796,7 @@ test.skip('ai loop iteration resumes from stored tool call results and makes the
     type: 'success',
   })
   expect(fetchSpy).toHaveBeenCalledTimes(1)
-  expect(appendEventMockRpc.invocations).toEqual([
+  expect(appendEventMockRpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -976,7 +976,7 @@ test.skip('ai loop iteration replays stored assistant messages with assistant ro
     headers: {},
     method: 'POST',
   })
-  expect(appendEventMockRpc.invocations).toEqual([
+  expect(appendEventMockRpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -1117,7 +1117,7 @@ test.skip('ai loop iteration stores status code for non-2xx ai responses', async
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: {
       error: {
         message: 'rate limited',
@@ -1126,7 +1126,7 @@ test.skip('ai loop iteration stores status code for non-2xx ai responses', async
     type: 'error',
   })
   expect(fetchSpy).toHaveBeenCalledTimes(1)
-  expect(appendEventMockRpc.invocations).toEqual([
+  expect(appendEventMockRpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -1242,12 +1242,12 @@ test.skip('ai loop iteration appends a visible assistant message when the ai req
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: new Error('request failed'),
     type: 'error',
   })
   expect(fetchSpy).toHaveBeenCalledTimes(1)
-  expect(appendEventMockRpc.invocations).toEqual([
+  expect(appendEventMockRpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',

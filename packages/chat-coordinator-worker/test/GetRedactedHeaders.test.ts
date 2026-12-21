@@ -7,7 +7,7 @@ test('getRedactedHeaders redacts bearer authorization headers', () => {
     'Content-Type': 'application/json',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     Authorization: 'Bearer [redacted]',
     'Content-Type': 'application/json',
   })
@@ -18,7 +18,7 @@ test('getRedactedHeaders redacts non-bearer authorization headers', () => {
     Authorization: 'Basic test-key',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     Authorization: '[redacted]',
   })
 })

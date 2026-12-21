@@ -74,7 +74,7 @@ test.skip('handle submit stores the openai response headers', async () => {
     },
     method: 'POST',
   })
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'ChatStorage.appendDebugEvent',
       {
@@ -229,7 +229,7 @@ test.skip('handle submit should append a missing key message instead of calling 
   ).resolves.toBeUndefined()
 
   expect(fetchSpy).not.toHaveBeenCalled()
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'ChatStorage.appendDebugEvent',
       {
@@ -370,7 +370,7 @@ test.skip('handle submit should persist attachments and send attachment-aware re
     },
     method: 'POST',
   })
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'ChatStorage.appendDebugEvent',
       {
@@ -550,7 +550,7 @@ test.skip('handle submit should resolve after handled openai http errors', async
   ).resolves.toBeUndefined()
 
   expect(fetchSpy).toHaveBeenCalledTimes(1)
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'ChatStorage.appendDebugEvent',
       {
@@ -722,7 +722,7 @@ test.skip('handle submit should use backend requests when own backend is enabled
     },
     method: 'POST',
   })
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'ChatStorage.appendDebugEvent',
       {

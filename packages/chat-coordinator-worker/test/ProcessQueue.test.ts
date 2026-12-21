@@ -130,7 +130,7 @@ test.skip('process queue resolves when ai loop returns an error', async () => {
 
   await expect(processQueue('session-1')).resolves.toBeUndefined()
   expect(fetchSpy).toHaveBeenCalledTimes(1)
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -315,7 +315,7 @@ test.skip('process queue resolves only after the requested session version has b
 
   await expect(secondPromise).resolves.toBeUndefined()
   expect(fetchSpy).toHaveBeenCalledTimes(2)
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -562,7 +562,7 @@ test.skip('process queue requeues the same session after tool calls and resolves
   await expect(processQueue('session-1')).resolves.toBeUndefined()
 
   expect(fetchSpy).toHaveBeenCalledTimes(1)
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',

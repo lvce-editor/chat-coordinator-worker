@@ -52,11 +52,11 @@ test.skip('ai loop returns success and appends the ai response event', async () 
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     type: 'success',
   })
   expect(fetchSpy).toHaveBeenCalledTimes(1)
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -194,11 +194,11 @@ test.skip('ai loop returns reschedule after executing tool calls', async () => {
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     type: 'reschedule',
   })
   expect(fetchSpy).not.toHaveBeenCalled()
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',
@@ -274,11 +274,11 @@ test.skip('ai loop returns reschedule when ai response contains tool calls', asy
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     type: 'reschedule',
   })
   expect(fetchSpy).toHaveBeenCalledTimes(1)
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',

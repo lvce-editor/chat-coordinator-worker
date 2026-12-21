@@ -29,7 +29,7 @@ test('get ai request options returns network request options for ai requests', (
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     body: {
       input: [
         {
