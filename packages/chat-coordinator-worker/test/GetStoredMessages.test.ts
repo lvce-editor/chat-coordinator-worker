@@ -46,7 +46,7 @@ test('getStoredMessages reads mixed history event shapes in order', async () => 
 
   const messages = await getStoredMessages('session-1', 'fallback')
 
-  expect(messages).toEqual([
+  expect(messages).toStrictEqual([
     {
       content: [
         {
@@ -114,7 +114,7 @@ test('getStoredMessages falls back to message.text when content is empty or non-
 
   const messages = await getStoredMessages('session-1', 'fallback')
 
-  expect(messages).toEqual([
+  expect(messages).toStrictEqual([
     {
       content: [
         {
@@ -189,7 +189,7 @@ test('getStoredMessages keeps every prior turn as a separate structured message'
 
   const messages = await getStoredMessages('session-1', 'fallback')
 
-  expect(messages).toEqual([
+  expect(messages).toStrictEqual([
     {
       content: [
         {
@@ -300,7 +300,7 @@ test('getStoredMessages unwraps stored chat-view events before converting them t
 
   const messages = await getStoredMessages('session-1', 'fallback')
 
-  expect(messages).toEqual([
+  expect(messages).toStrictEqual([
     {
       content: [
         {
@@ -392,7 +392,7 @@ test('getStoredMessages preserves stored assistant function calls and tool outpu
 
   const messages = await getStoredMessages('session-1', 'fallback')
 
-  expect(messages).toEqual([
+  expect(messages).toStrictEqual([
     {
       content: [
         {
@@ -509,7 +509,7 @@ test('getStoredMessages preserves multiple tool-call rounds in exact alternating
 
   const messages = await getStoredMessages('session-1', 'fallback')
 
-  expect(messages).toEqual([
+  expect(messages).toStrictEqual([
     {
       content: [
         {
@@ -581,7 +581,7 @@ test('getStoredMessages reads stored tool calls and results from chat-view messa
 
   const messages = await getStoredMessages('session-1', 'fallback')
 
-  expect(messages).toEqual([
+  expect(messages).toStrictEqual([
     {
       content: [
         {
@@ -673,7 +673,7 @@ test('getStoredAiLoopState appends only the missing fallback tail after stored h
     [],
   )
 
-  expect(state.messages).toEqual([
+  expect(state.messages).toStrictEqual([
     {
       content: [
         {

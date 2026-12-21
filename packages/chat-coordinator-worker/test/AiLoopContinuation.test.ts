@@ -96,7 +96,7 @@ test('aiLoopIteration resumes stored tool results as function_call_output reques
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_201',
       output_text: 'Done',
@@ -111,7 +111,7 @@ test('aiLoopIteration resumes stored tool results as function_call_output reques
     headers: {},
     method: 'POST',
   })
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatStorage.getMessages', 'session-1'],
     [
       'ChatStorage.appendDebugEvent',

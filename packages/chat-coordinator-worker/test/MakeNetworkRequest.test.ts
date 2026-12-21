@@ -25,7 +25,7 @@ test('make network request returns registered mock response without calling fetc
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: expect.objectContaining({
       background: false,
       billing: {
@@ -129,7 +129,7 @@ test('make network request parses SSE mock responses with response.completed too
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_01',
       output: [
@@ -176,7 +176,7 @@ test('make network request returns response headers', async () => {
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_1',
       status: 'completed',
@@ -214,7 +214,7 @@ test('make network request omits body and headers when not provided', async () =
     url: 'https://example.com/data',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       ok: true,
     },
@@ -248,7 +248,7 @@ test('make network request computes response size when content-length header is 
     url: 'https://example.com/data',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       ok: true,
     },
@@ -283,7 +283,7 @@ test('make network request returns error result for non-2xx responses', async ()
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: {
       error: {
         message: 'rate limited',

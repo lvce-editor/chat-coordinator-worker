@@ -19,5 +19,5 @@ test('append chat debug event forwards event to chat storage worker', async () =
 
   await appendChatDebugEvent(event)
 
-  expect(rpc.invocations).toEqual([['ChatStorage.appendDebugEvent', event]])
+  expect(rpc.invocations).toStrictEqual([['ChatStorage.appendDebugEvent', event]])
 })

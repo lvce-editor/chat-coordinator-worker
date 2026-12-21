@@ -72,7 +72,7 @@ test('enqueueSessionId queues a session only once', () => {
   enqueueSessionId('session-1', pendingSessionWork)
   enqueueSessionId('session-1', pendingSessionWork)
 
-  expect(pendingSessionIds).toEqual(['session-1'])
+  expect(pendingSessionIds).toStrictEqual(['session-1'])
   expect(pendingSessionWork.queued).toBe(true)
 })
 
@@ -84,9 +84,9 @@ test('settleResolvedWaiters resolves eligible waiters and keeps later waiters', 
 
   settleResolvedWaiters(pendingSessionWork, 2)
 
-  expect(firstWaiter.calls).toEqual(['resolve'])
-  expect(secondWaiter.calls).toEqual([])
-  expect(pendingSessionWork.waiters).toEqual([secondWaiter.waiter])
+  expect(firstWaiter.calls).toStrictEqual(['resolve'])
+  expect(secondWaiter.calls).toStrictEqual([])
+  expect(pendingSessionWork.waiters).toStrictEqual([secondWaiter.waiter])
 })
 
 test('settleRejectedWaiters rejects eligible waiters and keeps later waiters', () => {
@@ -98,10 +98,10 @@ test('settleRejectedWaiters rejects eligible waiters and keeps later waiters', (
 
   settleRejectedWaiters(pendingSessionWork, 2, error)
 
-  expect(firstWaiter.calls).toEqual(['reject'])
-  expect(firstWaiter.errors).toEqual([error])
-  expect(secondWaiter.calls).toEqual([])
-  expect(pendingSessionWork.waiters).toEqual([secondWaiter.waiter])
+  expect(firstWaiter.calls).toStrictEqual(['reject'])
+  expect(firstWaiter.errors).toStrictEqual([error])
+  expect(secondWaiter.calls).toStrictEqual([])
+  expect(pendingSessionWork.waiters).toStrictEqual([secondWaiter.waiter])
 })
 
 test('getError returns the same Error instance when given an Error', () => {
@@ -111,7 +111,7 @@ test('getError returns the same Error instance when given an Error', () => {
 })
 
 test('getError normalizes non-Error values', () => {
-  expect(getError('boom')).toEqual(new Error('boom'))
+  expect(getError('boom')).toStrictEqual(new Error('boom'))
 })
 
 test('addPendingSessionWork creates new pending session work', () => {
@@ -119,8 +119,8 @@ test('addPendingSessionWork creates new pending session work', () => {
 
   addPendingSessionWork(options)
 
-  expect(pendingSessionIds).toEqual(['session-1'])
-  expect(pendingSessionWorkBySessionId.get('session-1')).toEqual({
+  expect(pendingSessionIds).toStrictEqual(['session-1'])
+  expect(pendingSessionWorkBySessionId.get('session-1')).toStrictEqual({
     options,
     pendingVersion: 1,
     processedVersion: 0,
@@ -136,8 +136,8 @@ test('addPendingSessionWork updates existing pending session work', () => {
   addPendingSessionWork(firstOptions)
   addPendingSessionWork(secondOptions)
 
-  expect(pendingSessionIds).toEqual(['session-1'])
-  expect(pendingSessionWorkBySessionId.get('session-1')).toEqual({
+  expect(pendingSessionIds).toStrictEqual(['session-1'])
+  expect(pendingSessionWorkBySessionId.get('session-1')).toStrictEqual({
     options: {
       ...secondOptions,
       text: [
@@ -160,6 +160,6 @@ test('resetProcessQueue clears the shared queue state', async () => {
 
   resetProcessQueue()
 
-  expect(pendingSessionIds).toEqual([])
+  expect(pendingSessionIds).toStrictEqual([])
   expect(pendingSessionWorkBySessionId.size).toBe(0)
 })

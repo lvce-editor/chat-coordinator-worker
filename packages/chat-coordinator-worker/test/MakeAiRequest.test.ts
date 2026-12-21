@@ -32,7 +32,7 @@ test('make ai request uses registered mock response text', async () => {
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: expect.objectContaining({
       background: false,
       billing: {
@@ -163,7 +163,7 @@ test('make ai request forwards the system prompt and returns response data', asy
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_1',
       output_text: 'Hello from assistant',
@@ -229,7 +229,7 @@ test('make ai request extracts assistant text from output items', async () => {
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_2',
       output: [
@@ -289,7 +289,7 @@ test('make ai request computes response size when content-length header is missi
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_3',
       status: 'completed',
@@ -340,7 +340,7 @@ test('make ai request extracts tool calls from response output items', async () 
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_3',
       output: [
@@ -403,7 +403,7 @@ test('make ai request refreshes backend auth token through auth worker', async (
     url: 'https://backend.example.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     data: {
       id: 'resp_backend_1',
       output_text: 'Hello from backend assistant',
@@ -417,7 +417,7 @@ test('make ai request refreshes backend auth token through auth worker', async (
     statusCode: 200,
     type: 'success',
   })
-  expect(mockAuthRpc.invocations).toEqual([['Auth.syncBackendAuth', 'https://backend.example.com']])
+  expect(mockAuthRpc.invocations).toStrictEqual([['Auth.syncBackendAuth', 'https://backend.example.com']])
   expect(fetchSpy).toHaveBeenCalledWith('https://backend.example.com/v1/responses', {
     body: '{"input":[{"content":"You are a helpful assistant.","role":"system"},{"content":"Hello world","role":"user"}],"max_tool_calls":100,"model":"gpt-5-mini","tool_choice":"auto","tools":[]}',
     headers: {
@@ -458,7 +458,7 @@ test('make ai request returns error result for non-2xx responses', async () => {
     url: 'https://api.openai.com/v1/responses',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: {
       error: {
         message: 'rate limited',

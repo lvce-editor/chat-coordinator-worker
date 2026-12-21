@@ -30,7 +30,7 @@ test('extractAiResponse reads assistant text from output content when output_tex
       ],
       status: 'completed',
     }),
-  ).toEqual({
+  ).toStrictEqual({
     newToolCalls: [],
     text: 'Hello world',
   })
@@ -48,7 +48,7 @@ test('extractAiResponse preserves function call name and id', () => {
         },
       ],
     }),
-  ).toEqual({
+  ).toStrictEqual({
     newToolCalls: [
       {
         args: {

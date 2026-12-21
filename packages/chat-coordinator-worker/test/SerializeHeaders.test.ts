@@ -11,7 +11,7 @@ test('serializeHeaders returns a plain object from response headers', () => {
 
   const result = serializeHeaders(headers)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     'content-type': 'application/json',
     'x-ratelimit-limit-requests': '500',
     'x-ratelimit-remaining-tokens': '199758',

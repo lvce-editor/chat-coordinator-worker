@@ -11,7 +11,7 @@ const imageAttachment = {
 } as const
 
 test('getAiRequestBody includes the system prompt and submit text', () => {
-  expect(getAiRequestBody('You are a helpful assistant.', 'Hello world')).toEqual({
+  expect(getAiRequestBody('You are a helpful assistant.', 'Hello world')).toStrictEqual({
     input: [
       {
         content: 'You are a helpful assistant.',
@@ -26,7 +26,7 @@ test('getAiRequestBody includes the system prompt and submit text', () => {
 })
 
 test('getAiRequestBody includes all stored submit texts', () => {
-  expect(getAiRequestBody('You are a helpful assistant.', ['Hello world', 'Follow up question'])).toEqual({
+  expect(getAiRequestBody('You are a helpful assistant.', ['Hello world', 'Follow up question'])).toStrictEqual({
     input: [
       {
         content: 'You are a helpful assistant.',
@@ -75,7 +75,7 @@ test('getAiRequestBody preserves stored assistant messages', () => {
         role: 'user',
       },
     ]),
-  ).toEqual({
+  ).toStrictEqual({
     input: [
       {
         content: 'You are a helpful assistant.',
@@ -161,7 +161,7 @@ test('getAiRequestBody preserves multi-turn structured history exactly', () => {
         role: 'user',
       },
     ]),
-  ).toEqual({
+  ).toStrictEqual({
     input: [
       {
         content: 'You are a helpful assistant.',
@@ -237,7 +237,7 @@ test('getAiRequestBody preserves attachment-aware user content', () => {
         role: 'user',
       },
     ]),
-  ).toEqual({
+  ).toStrictEqual({
     input: [
       {
         content: 'You are a helpful assistant.',
@@ -276,7 +276,7 @@ test('getAiRequestBody normalizes assistant string content to output_text', () =
         role: 'user',
       },
     ]),
-  ).toEqual({
+  ).toStrictEqual({
     input: [
       {
         content: 'You are a helpful assistant.',
@@ -325,7 +325,7 @@ test('getAiRequestBody appends function_call_output items for tool call results'
         },
       ],
     ),
-  ).toEqual({
+  ).toStrictEqual({
     input: [
       {
         content: 'You are a helpful assistant.',

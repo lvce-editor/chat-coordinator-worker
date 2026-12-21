@@ -31,7 +31,7 @@ test.skip('append chat event mirrors message events to debug and view storage', 
 
   await appendChatEvent(event)
 
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     ['ChatStorage.appendDebugEvent', event],
     [
       'ChatStorage.appendEvent',
@@ -79,7 +79,7 @@ test('appendChatEvent stores assistant tool calls in chat-view storage', async (
     type: 'message',
   })
 
-  expect(rpc.invocations).toEqual([
+  expect(rpc.invocations).toStrictEqual([
     [
       'ChatStorage.appendEvent',
       {
