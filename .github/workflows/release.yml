@@ -88,8 +88,6 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
       - run: npm publish --access public
         working-directory: ./.tmp/dist-chat-coordinator-worker
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
       - name: Publish GitHub release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
